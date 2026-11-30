@@ -69,6 +69,9 @@ export default function LoginPage() {
     setError(null);
     const form = new FormData(e.currentTarget);
     const email = String(form.get("email") ?? "");
+    const givenName = String(form.get("givenName") ?? "");
+    const familyName = String(form.get("familyName") ?? "");
+    const phoneNumber = String(form.get("phoneNumber") ?? "");
 
     if (passwordsMismatch || registerPassword !== confirmPassword) {
       setError("Las contraseñas no coinciden.");
@@ -77,7 +80,7 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      await signUp(email, registerPassword);
+      await signUp(email, registerPassword, givenName, familyName, phoneNumber);
       setPendingEmail(email);
       switchMode("confirm");
       setNotice("Te mandamos un código de verificación por email.");
@@ -252,6 +255,31 @@ export default function LoginPage() {
               <label className={labelClass}>
                 Email
                 <input name="email" type="email" required placeholder="tu@negocio.com" className={inputClass} />
+              </label>
+              <div className="grid grid-cols-2 gap-3">
+                <label className={labelClass}>
+                  Nombre
+                  <input name="givenName" type="text" required placeholder="Juan" className={inputClass} />
+                </label>
+                <label className={labelClass}>
+                  Apellido
+                  <input name="familyName" type="text" required placeholder="Pérez" className={inputClass} />
+                </label>
+              </div>
+              <label className={labelClass}>
+                Teléfono
+                <input
+                  name="phoneNumber"
+                  type="tel"
+                  required
+                  placeholder="+5491122334455"
+                  pattern="^\+[1-9]\d{7,14}$"
+                  title="Formato internacional, ej: +5491122334455"
+                  className={inputClass}
+                />
+                <span className="text-[11px] font-normal text-slate-400 dark:text-[#F5F2EA]/40">
+                  Con código de país, ej: +5491122334455.
+                </span>
               </label>
               <label className={labelClass}>
                 Contraseña

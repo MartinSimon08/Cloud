@@ -17,9 +17,20 @@ function getUserPool(): CognitoUserPool {
   return new CognitoUserPool({ UserPoolId, ClientId });
 }
 
-export function signUp(email: string, password: string): Promise<void> {
+export function signUp(
+  email: string,
+  password: string,
+  givenName: string,
+  familyName: string,
+  phoneNumber: string
+): Promise<void> {
   return new Promise((resolve, reject) => {
-    const attributeList = [new CognitoUserAttribute({ Name: "email", Value: email })];
+    const attributeList = [
+      new CognitoUserAttribute({ Name: "email", Value: email }),
+      new CognitoUserAttribute({ Name: "name", Value: givenName }),
+      new CognitoUserAttribute({ Name: "family_name", Value: familyName }),
+      new CognitoUserAttribute({ Name: "phone_number", Value: phoneNumber }),
+    ];
     getUserPool().signUp(email, password, attributeList, [], (err) => {
       if (err) reject(err);
       else resolve();
